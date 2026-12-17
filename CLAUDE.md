@@ -12,4 +12,4 @@ When updating README.md:
 - Keep math in GitHub math blocks (```math) or `$...$`, readable as rendered formulas.
 - Keep the "Assumptions the paper leaves open" list complete when a modelling choice changes.
 - Update the repository tree when files are added, moved or removed.
-- Never mention employer names, internal data or anything in files ignored by `.gitignore`.
+- Never menion employer names, internal data or anything in files ignored by `.gitignore`.
