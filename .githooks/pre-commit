@@ -1,0 +1,15 @@
+#!/bin/sh
+# Warn (never block) when a commit changes code but not README.md.
+# Enable once per clone:  git config core.hooksPath .githooks
+
+staged=$(git diff --cached --name-only --diff-filter=ACMRD)
+code=$(printf '%s\n' "$staged" | grep -E '\.py$|^requirements\.txt$' | grep -v '^\.claude/')
+readme=$(printf '%s\n' "$staged" | grep -x 'README.md')
+
+if [ -n "$code" ] && [ -z "$readme" ]; then
+  echo "pre-commit: code changed but README.md is not in this commit:"
+  printf '%s\n' "$code" | sed 's/^/    /'
+  echo "  If this is a major change, update README.md (usage, outputs, results, structure)."
+  echo "  Committing anyway. Skip this check with: git commit --no-verify"
+fi
+exit 0
