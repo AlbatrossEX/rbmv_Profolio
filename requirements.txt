@@ -1,0 +1,8 @@
+numpy
+pandas
+cvxpy>=1.4
+clarabel
+scikit-learn
+requests
+yfinance
+matplotlib
